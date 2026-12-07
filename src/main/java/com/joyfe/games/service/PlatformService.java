@@ -3,9 +3,11 @@ package com.joyfe.games.service;
 import com.joyfe.games.dto.PlatformRequest;
 import com.joyfe.games.dto.PlatformResponse;
 import com.joyfe.games.exception.PlatformAlreadyExistsException;
+import com.joyfe.games.exception.PlatformHasGamesException;
 import com.joyfe.games.exception.PlatformNotFoundException;
 import com.joyfe.games.mapper.PlatformMapper;
 import com.joyfe.games.model.Platform;
+import com.joyfe.games.repository.GameRepository;
 import com.joyfe.games.repository.PlatformRepository;
 import org.springframework.stereotype.Service;
 
@@ -15,10 +17,14 @@ import java.util.List;
 public class PlatformService {
 
     private final PlatformRepository platformRepository;
+    private final GameRepository gameRepository;
     private final PlatformMapper platformMapper;
 
-    public PlatformService(PlatformRepository platformRepository, PlatformMapper platformMapper) {
+    public PlatformService(PlatformRepository platformRepository,
+                           GameRepository gameRepository,
+                           PlatformMapper platformMapper) {
         this.platformRepository = platformRepository;
+        this.gameRepository = gameRepository;
         this.platformMapper = platformMapper;
     }
 
@@ -58,8 +64,12 @@ public class PlatformService {
     }
 
     public void delete(Long id) {
-        if (!platformRepository.deleteById(id)) {
+        if (platformRepository.findById(id).isEmpty()) {
             throw new PlatformNotFoundException(id);
         }
+        if (!gameRepository.findByPlatformId(id).isEmpty()) {
+            throw new PlatformHasGamesException(id);
+        }
+        platformRepository.deleteById(id);
     }
 }

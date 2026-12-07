@@ -1,7 +1,9 @@
 package com.joyfe.games.controller;
 
+import com.joyfe.games.dto.GameResponse;
 import com.joyfe.games.dto.PlatformRequest;
 import com.joyfe.games.dto.PlatformResponse;
+import com.joyfe.games.service.GameService;
 import com.joyfe.games.service.PlatformService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,9 +17,11 @@ import java.util.List;
 public class PlatformController {
 
     private final PlatformService platformService;
+    private final GameService gameService;
 
-    public PlatformController(PlatformService platformService) {
+    public PlatformController(PlatformService platformService, GameService gameService) {
         this.platformService = platformService;
+        this.gameService = gameService;
     }
 
     @GetMapping
@@ -28,6 +32,11 @@ public class PlatformController {
     @GetMapping("/{id}")
     public PlatformResponse findById(@PathVariable Long id) {
         return platformService.findById(id);
+    }
+
+    @GetMapping("/{id}/games")
+    public List<GameResponse> findGamesByPlatformId(@PathVariable Long id) {
+        return gameService.findByPlatformId(id);
     }
 
     @PostMapping

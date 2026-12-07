@@ -8,8 +8,6 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 @ConfigurationPropertiesScan
 public class GamesApiApplication {
 
-    public static void main(String[] args) {
-        SpringApplication.run(GamesApiApplication.class, args);
-    }
+    public static void main(String[] args) { SpringApplication.run(GamesApiApplication.class, args); }
 
 }
