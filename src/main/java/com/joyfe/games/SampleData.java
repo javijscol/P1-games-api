@@ -1,11 +1,6 @@
 package com.joyfe.games;
 
-import com.joyfe.games.model.Book;
 import com.joyfe.games.model.Genre;
-import com.joyfe.games.model.Member;
-import com.joyfe.games.model.MembershipType;
-import com.joyfe.games.repository.BookRepository;
-import com.joyfe.games.repository.MemberRepository;
 
 // Datos de prueba: los mismos libros y socios que en el módulo 04.
 // Los id de los socios los da el repositorio (M001, M002, M003), como hará la BD.

@@ -1,7 +1,5 @@
 package com.joyfe.games;
 
-import com.joyfe.games.repository.BookRepository;
-import com.joyfe.games.repository.MemberRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
