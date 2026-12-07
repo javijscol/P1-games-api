@@ -1,6 +1,6 @@
 spring:
   application:
-    name: library-api
+    name: games-api
   profiles:
     active: dev
   web:
