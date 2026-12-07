@@ -22,8 +22,9 @@ public class GameController {
     }
 
     @GetMapping
-    public List<GameResponse> findAll(@RequestParam(required = false) Genre genre) {
-        return gameService.findAll(genre);
+    public List<GameResponse> findAll(@RequestParam(required = false) Genre genre,
+                                      @RequestParam(required = false) Long platformId) {
+        return gameService.findAll(genre, platformId);
     }
 
     @GetMapping("/{id}")
@@ -39,6 +40,11 @@ public class GameController {
                 .buildAndExpand(created.id())
                 .toUri();
         return ResponseEntity.created(location).body(created);
+    }
+
+    @PutMapping("/{id}")
+    public GameResponse update(@PathVariable Long id, @RequestBody GameRequest request) {
+        return gameService.update(id, request);
     }
 
     @DeleteMapping("/{id}")
