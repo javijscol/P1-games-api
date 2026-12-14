@@ -1,0 +1,16 @@
+info:
+  name: 06 GET games de platform 200
+  type: http
+  seq: 12
+
+http:
+  method: GET
+  url: http://localhost:8080/api/v1/platforms/1/games
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

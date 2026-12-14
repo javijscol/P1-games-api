@@ -1,0 +1,23 @@
+info:
+  name: 07c GET games doble filtro 200
+  type: http
+  seq: 16
+
+http:
+  method: GET
+  url: http://localhost:8080/api/v1/games?genre=ACTION&platformId=1
+  params:
+    - name: genre
+      value: ACTION
+      type: query
+    - name: platformId
+      value: "1"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

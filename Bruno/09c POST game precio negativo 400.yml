@@ -1,0 +1,26 @@
+info:
+  name: 09c POST game precio negativo 400
+  type: http
+  seq: 21
+
+http:
+  method: POST
+  url: http://localhost:8080/api/v1/games
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Juego Gratis Mal",
+        "genre": "INDIE",
+        "price": -5.0,
+        "releaseDate": "2024-05-06",
+        "platformId": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
